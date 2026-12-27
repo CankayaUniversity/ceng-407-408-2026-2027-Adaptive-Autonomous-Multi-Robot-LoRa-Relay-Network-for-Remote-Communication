@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRa Relay Simulator</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="over"></canvas>
+
+<header id="top" class="panel">
+  <h1 data-i="title"></h1>
+  <div class="clock"><b id="clock">00:00</b><span data-i="simtime"></span></div>
+  <div class="seg" id="speeds"></div>
+  <div class="seg" id="views"></div>
+  <span class="grow"></span>
+  <button id="tour" class="primary" data-i="tour"></button>
+  <button id="showResults" data-i="results"></button>
+  <button id="lang"></button>
+  <button id="hide" data-i="hide" data-t="hideTip"></button>
+</header>
+
+<aside id="left" class="panel">
+  <section>
+    <h2 data-i="site"></h2>
+    <div class="seg wide" id="maps"></div>
+    <button id="newMap" class="wide" data-i="newMap"></button>
+  </section>
+  <section>
+    <h2 data-i="weather"></h2>
+    <div class="grid3" id="wx"></div>
+    <div id="sliders"></div>
+    <details><summary data-i="wxEffect"></summary><dl id="fx"></dl></details>
+  </section>
+  <section>
+    <h2 data-i="events"></h2>
+    <button id="truck" class="wide" data-i="truck"></button>
+    <label><input type="checkbox" id="auto" checked> <span data-i="autoTruck"></span></label>
+    <div class="grid3" id="tools"></div>
+    <p class="hint" id="toolHint"></p>
+  </section>
+  <section>
+    <h2 data-i="layers"></h2>
+    <label><input type="checkbox" id="heat"> <span data-i="heat"></span></label>
+    <div id="heatLegend" hidden></div>
+    <label><input type="checkbox" id="ghosts" checked> <span data-i="ghosts"></span></label>
+  </section>
+  <section>
+    <h2 data-i="radio"></h2>
+    <div id="radio"></div>
+  </section>
+</aside>
+
+<aside id="right" class="panel">
+  <section>
+    <h2 data-i="strategy"></h2>
+    <div id="strategies"></div>
+    <p class="hint" id="strategyHint"></p>
+  </section>
+  <section><h2 data-i="links"></h2><div id="links"></div></section>
+  <section><h2 data-i="vehicles"></h2><div id="cars"></div></section>
+  <section id="chatBox">
+    <h2 data-i="chat"></h2>
+    <div class="phones">
+      <div class="phone"><h3>EV1 · <span data-i="field"></span></h3><div class="msgs" id="msgs1"></div>
+        <form data-from="1"><input maxlength="90"><button>➤</button></form></div>
+      <div class="phone"><h3>EV3 · <span data-i="team"></span></h3><div class="msgs" id="msgs3"></div>
+        <form data-from="3"><input maxlength="90"><button>➤</button></form></div>
+    </div>
+    <div id="traffic"></div>
+  </section>
+</aside>
+
+<section id="bottom" class="panel">
+  <div id="chartBox"><h2 data-i="chart"></h2><canvas id="chart"></canvas><div id="tip" hidden></div></div>
+  <div id="compare"></div>
+  <div id="logBox"><h2 data-i="log"></h2><ol id="log"></ol></div>
+</section>
+
+<div id="popup" class="panel" hidden></div>
+<div id="card" class="panel" hidden></div>
+<div id="results" class="panel" hidden></div>
+<div id="fatal" hidden></div>
+<script id="wasm" type="application/octet-stream">/*WASM*/</script>
+<script id="resultData" type="application/json">/*RESULTS*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
